@@ -4,10 +4,9 @@
 
 **Institution & Registration Number:** VIT Bhopal University | 23BCE11409
 
-**GitHub Repository Link:** https://github.com/suryansh4053/yubi-challenge-bond-pricing (planned; publication pending)
+**GitHub Repository Link:** https://github.com/suryansh4053/yubi-challenge-bond-pricing 
 
-**Target Commit Hash:** [CODE-FREEZE SHA - TO BE FILLED; see docs/DEFENSE.md]
-
+**Code-freeze Commit Hash:** 2e890db77ef391bee9ccd1c2d740460c253d57b1
 ## 1. Problem Definition
 
 PrecisionBond values contractual fixed-income cash flows deterministically from explicit term sheets and market snapshots. It exposes clean/dirty prices, accrued interest, yield recovery and risk, with reproducible evidence for date conventions and numerical invariants. It separately estimates descriptive price-demand elasticity.
