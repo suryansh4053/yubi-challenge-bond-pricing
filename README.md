@@ -1,130 +1,237 @@
 # PrecisionBond
 
-**Yubi Engineering Campus Challenge - Problem 1: High-Precision Bond Pricing Engine**
+**High-Precision Bond Pricing Engine**  
+Yubi Engineering Campus Challenge — Problem 1
 
-Candidate: **Suryansh Kumar**, **VIT Bhopal University**. 
+**Author:** Suryansh Kumar  
+**University:** VIT Bhopal University  
+**Registration Number:** 23BCE11409
 
-A working, offline fixed-income analytics project. It builds contractual cash flows, prices them from a yield or a dated zero curve, recovers yield from price, computes interest-rate risk, and estimates descriptive demand elasticity from supplied observations. Financial calculations use an isolated 50-significant-digit Decimal context. There are no third-party Python dependencies and no API keys.
+PrecisionBond is an offline fixed-income analytics engine built with Python. It generates contractual cash flows, calculates bond prices from yields or zero curves, recovers yield from price, and measures interest-rate risk.
 
-## Run the entire project
+Financial calculations use an isolated **50-significant-digit Decimal context**. The application uses the Python standard library, with no third-party Python dependencies or API keys.
 
-Reference runtime: **CPython 3.12.16**, pinned in `pyproject.toml` and `.python-version`. With that interpreter available, run from this directory:
+## Features
+
+- Fixed-rate, zero-coupon, step-coupon, and amortizing bonds.
+- Annual, semiannual, quarterly, and monthly coupon schedules.
+- End-of-month handling and short or long front stubs.
+- Five day-count conventions: ACT/360, ACT/365F, ACT/ACT-ISDA, ACT/ACT-ICMA, and European 30E/360.
+- Following, modified following, preceding, and unadjusted payment conventions with supplied holiday calendars.
+- Clean price, dirty price, accrued interest, and detailed discounted cash flows.
+- Yield-to-maturity calculation using a bracketed bisection solver.
+- Macaulay duration, modified duration, convexity, DV01, and yield-price elasticity.
+- Continuous zero-curve valuation with log-discount interpolation.
+- Descriptive demand-elasticity estimation using log-log regression.
+- JSON and CSV exports, an offline HTML report, and reproducible benchmarks.
+
+All supplied market quotes and demand observations are synthetic.
+
+## Requirements
+
+Use either:
+
+- **CPython 3.12.16**, the reference runtime pinned in `.python-version` and `pyproject.toml`.
+- **Docker Engine with Docker Compose v2**. On Windows, Docker Desktop must be running with Linux containers enabled.
+
+Run the following commands from the project directory containing `run.py`, `Dockerfile`, and `compose.yaml`.
+
+## Run with Python
 
 ```sh
 python run.py
 ```
 
-This one command runs the automated tests, prices six sample term sheets, verifies yield recovery, evaluates a zero curve, fits demand elasticity, benchmarks four workloads, and writes `artifacts/report.html` plus machine-readable JSON and CSV. No package installation, internet access, compilation or paid service is needed. Open the HTML file in a browser. The checked-in `evidence/report.html` is a pre-generated example.
+This command:
 
-On this Windows computer, `run-demo.cmd` also finds the bundled Codex Python runtime automatically. The portable command above remains the evaluation entry point. Other Python versions may run, but the reproducible reference environment and reported measurements use the exact pinned version. The runner prints a version warning when it differs.
+- Runs the automated test suite.
+- Prices six sample instruments.
+- Checks yield recovery and zero-curve valuation.
+- Estimates demand elasticity.
+- Benchmarks four workloads.
+- Generates an HTML report and JSON/CSV results.
+
+Open `artifacts/report.html` in a browser after execution.
+
+A pre-generated sample report is available at `evidence/report.html`. Python execution uses local inputs and requires no network access.
 
 ## Run with Docker
 
-Install and start [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) with Linux containers enabled, then run this single command from the project directory:
+Build the image and run the tests and demonstration:
 
 ```sh
 docker compose up --build --abort-on-container-exit --exit-code-from precisionbond
 ```
 
-This builds the image and runs all tests plus the full demo. The Python base is pinned to a verified immutable image digest; no application packages are downloaded. The build needs registry access for the initial base-image pull, while the container runs with networking disabled. Initial download time depends on your connection and is separate from the measured local execution time.
+The container exits when verification finishes. A successful run returns exit code `0`.
 
-After the service exits successfully, copy the generated report and data to your computer before removing the container:
+The image uses a pinned Python base image and an unprivileged application user. The initial image download requires internet access; the application container runs with networking disabled.
 
-```sh
+After successful execution, copy the generated results before removing the container.
+
+For Windows PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force artifacts
 docker compose cp precisionbond:/app/artifacts/. ./artifacts
 docker compose down
 ```
 
-Open `artifacts/report.html`. For the classic Docker CLI:
+For Linux or macOS:
 
 ```sh
-docker build -t precisionbond:local .
-docker run --rm --network none precisionbond:local test
-docker run --rm --network none precisionbond:local price samples/market.json
+mkdir -p artifacts
+docker compose cp precisionbond:/app/artifacts/. ./artifacts
+docker compose down
 ```
 
-The default container user is unprivileged. `Dockerfile`, `compose.yaml` and `.dockerignore` are included. **Container execution has not been verified on the authoring computer because Docker is not installed.** Native Python tests are verified; see [Docker setup and troubleshooting](docs/DOCKER.md) and [GitHub publishing commands](docs/GITHUB.md).
+Open `artifacts/report.html` to view the results.
 
-## What is implemented
+See [Docker documentation](docs/DOCKER.md) for direct Docker commands, troubleshooting, and verification notes.
 
-- Fixed-rate, zero-coupon, step-coupon and amortizing bonds; redemption of remaining original principal at maturity.
-- Annual, semiannual, quarterly and monthly schedules anchored to maturity; explicit end-of-month behavior; short and long **front** stubs.
-- ACT/360, ACT/365F, ACT/ACT-ISDA, ACT/ACT-ICMA and European 30E/360. Coupon accrual and yield discount clocks are independently selectable.
-- Unadjusted, following, modified following and preceding payment dates, with caller-supplied holidays. Accrual boundaries remain contractual dates.
-- Clean/dirty/accrued values in currency amounts and per 100 of **original** face; cash-flow-level discount factors and present values.
-- Bracketed yield-to-maturity solving; Macaulay/modified duration, convexity, monetary DV01, and signed price elasticity with respect to yield.
-- Continuous zero curves with log-discount interpolation, settlement-relative discounting, staleness checks and no extrapolation.
-- Descriptive price-demand elasticity using log-log regression. It is distinct from bond price sensitivity to yield.
-- Strict JSON validation, bounded caches, isolated decimal contexts, deterministic threaded results and adversarial/generated tests.
-- A responsive offline HTML report with yield scenarios and expandable cash-flow detail. No financial calculations run in JavaScript.
+## CLI Commands
 
-All supplied observations and quotes are **synthetic**, not live prices or investment recommendations.
-
-## Commands
+### Run tests
 
 ```sh
 python run.py test
+```
+
+### Generate the demonstration report
+
+```sh
 python run.py demo
+```
+
+### Price bonds using supplied yields
+
+```sh
 python run.py price samples/market.json --output artifacts/custom-prices.json
+```
+
+### Price bonds using a zero curve
+
+```sh
 python run.py price samples/curve-market.json
+```
+
+### Recover yield from a clean price
+
+```sh
 python run.py yield samples/market.json --bond INR-FIXED-2031 --clean-price 100
+```
+
+### Estimate demand elasticity
+
+```sh
 python run.py demand samples/demand.json
+```
+
+### Run benchmarks
+
+```sh
 python run.py benchmark --iterations 1000 --output artifacts/benchmark.json
+```
+
+### Run complete verification
+
+```sh
 python run.py verify --out artifacts --iterations 100
 ```
 
-Paths supplied on the command line are relative to your current directory. Bundled sample paths used by the default demo are resolved relative to `run.py`, so the demo also works when invoked from elsewhere. Exit code 0 means success; code 2 indicates a validation, input or verification error.
+Paths supplied as command arguments are relative to the current directory. The default demonstration resolves bundled sample paths relative to `run.py`.
 
-## Architecture and execution flow
+Exit code `0` indicates success. Exit code `2` indicates a validation, input, or verification error.
 
-```text
-JSON term sheets + market snapshot
-              |
-      strict parser / immutable Bond
-              |
-  maturity grid -> contractual accrual -> adjusted payments
-              |
-  settlement filter -> yield or zero-curve discount factors
-              |
-      PV + accrued + analytical derivatives
-              |
-    CLI JSON / CSV / offline HTML report
-
-Separate demand observations -> log-log fit -> elasticity / fit diagnostics
-```
-
-`src/bondengine/` separates numerical context, date conventions, term-sheet validation, schedules, curves, pricing, demand estimation, IO, benchmarking and presentation. `tests/` contains unit, integration, generated invariant, numerical-oracle and concurrent-execution checks. `samples/` provides editable inputs; `evidence/` preserves measured outputs; `docs/` explains the mathematics, schema and defense.
-
-## Input example
+## Input Example
 
 ```json
 {
   "settlement": "2026-04-15",
-  "bonds": [{
-    "id": "MY-BOND",
-    "issue": "2024-01-31",
-    "maturity": "2031-01-31",
-    "face": "1000000",
-    "coupon": "0.075",
-    "frequency": 2,
-    "coupon_day_count": "ACT/ACT-ICMA",
-    "yield_day_count": "ACT/ACT-ICMA",
-    "business_day": "unadjusted",
-    "end_of_month": true
-  }],
-  "yields": {"MY-BOND": "0.078"}
+  "bonds": [
+    {
+      "id": "MY-BOND",
+      "issue": "2024-01-31",
+      "maturity": "2031-01-31",
+      "face": "1000000",
+      "coupon": "0.075",
+      "frequency": 2,
+      "coupon_day_count": "ACT/ACT-ICMA",
+      "yield_day_count": "ACT/ACT-ICMA",
+      "business_day": "unadjusted",
+      "end_of_month": true
+    }
+  ],
+  "yields": {
+    "MY-BOND": "0.078"
+  }
 }
 ```
 
-Rates are fractions: `"0.075"` means 7.5%. Monetary and rate fields should be decimal strings. JSON fractional numbers are parsed directly as Decimal; Python API floats are rejected. Numerical output uses decimal strings, preserving precision. Human report display rounding does not change exported raw values.
+Rates are expressed as fractions: `"0.075"` means **7.5%**.
 
-See [input contract](docs/INPUTS.md), [mathematical conventions](docs/MATHEMATICS.md), [benchmark interpretation](docs/BENCHMARKS.md) and [defense guide](docs/DEFENSE.md).
+Monetary and rate fields should use decimal strings. JSON fractional numbers are parsed directly as `Decimal`; Python API floats are rejected. Numerical exports preserve decimal strings, while the HTML report rounds values for display.
 
-## Evidence and limitations
+Prices per 100 are expressed relative to the bond's **original face value**.
 
-The test suite and benchmark are executable evidence, not a claim of exchange certification. The financial identities are checked within stated numerical tolerances; 50 digits means finite precision, not symbolic exactness. Bisection defaults to an absolute price residual of `1e-20` per 100 original face.
+See the [input contract](docs/INPUTS.md) for supported fields and validation rules.
 
-The model excludes callable/putable, floating-rate, inflation-linked and default-contingent bonds, ex-coupon entitlement, taxes, FX, accrued interest on settlement day after intraday payment cutoffs, and long/back stubs. Unknown input fields are rejected so unsupported structures cannot silently price as vanilla bonds. The holiday calendar is supplied data, not a built-in national calendar. Negative yields and zero rates are supported; contractual negative coupons are rejected.
+## Architecture
 
-The receipt-based accrued-interest policy for shifted payments is explicit in `docs/MATHEMATICS.md`; it should be replaced with the target exchange's quotation convention when integrating a venue feed. Market-specific simple-interest final-period rules are not implemented. The report does not claim exact parity with a particular country's bond quoting standard.
+```text
+JSON term sheets + market snapshot
+              |
+      Strict parser / immutable Bond
+              |
+  Maturity grid and contractual accrual periods
+              |
+      Adjusted payment dates
+              |
+  Settlement filter and yield/curve discounting
+              |
+  Present value, accrued interest, and risk measures
+              |
+      JSON / CSV / offline HTML report
 
+Demand observations
+              |
+        Log-log regression
+              |
+    Elasticity and fit diagnostics
+```
+
+- `src/bondengine/` — Numerical context, schedules, day counts, curves, pricing, demand estimation, input/output, reporting, and benchmarks.
+- `tests/` — Unit, integration, invariant, numerical-reference, and concurrency tests.
+- `samples/` — Example term sheets, market snapshots, curves, and demand observations.
+- `evidence/` — Recorded verification results, benchmark data, and a sample report.
+- `docs/` — Input specifications, mathematical conventions, and implementation documentation.
+- `artifacts/` — Generated reports and data exports; excluded from Git.
+
+## Testing and Numerical Precision
+
+The project includes **82 automated tests**, covering pricing identities, schedule behavior, yield recovery, risk measures, input validation, and numerical-context isolation.
+
+Calculations use finite Decimal precision with explicit tolerances. The yield solver defaults to an absolute price residual of `1e-20` per 100 of original face.
+
+Benchmark results depend on instrument complexity, cache usage, runtime, and hardware. Recorded measurements and workload definitions are described in [benchmark interpretation](docs/BENCHMARKS.md).
+
+## Model Limitations
+
+- Callable, putable, floating-rate, inflation-linked, and default-contingent bonds are outside the current model.
+- Ex-coupon entitlement, taxes, FX, and intraday payment-cutoff rules are not implemented.
+- Back stubs and market-specific simple-interest final-period rules are not supported.
+- Holiday calendars must be supplied; there is no built-in national calendar.
+- Zero curves reject extrapolation beyond their supported range.
+- Negative yields and zero rates are supported; negative contractual coupons are rejected.
+- Demand-elasticity estimates are descriptive and do not establish causality.
+- General pricing conventions may differ from the quotation rules of a particular exchange.
+
+Accrued interest around shifted payment dates follows the receipt-based convention documented in [mathematical conventions](docs/MATHEMATICS.md).
+
+## Documentation
+
+- [Input contract](docs/INPUTS.md)
+- [Mathematical conventions](docs/MATHEMATICS.md)
+- [Benchmark interpretation](docs/BENCHMARKS.md)
+- [Docker setup and troubleshooting](docs/DOCKER.md)
+- [AI assistance and development audit](docs/AI-AUDIT.md)
