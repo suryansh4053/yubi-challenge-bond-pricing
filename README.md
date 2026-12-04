@@ -2,7 +2,7 @@
 
 **Yubi Engineering Campus Challenge - Problem 1: High-Precision Bond Pricing Engine**
 
-Candidate: **Suryansh Kumar**, **VIT Bhopal University**. GitHub account: **suryansh4053**. Intended repository: `suryansh4053/yubi-challenge-bond-pricing`; publication is pending.
+Candidate: **Suryansh Kumar**, **VIT Bhopal University**. 
 
 A working, offline fixed-income analytics project. It builds contractual cash flows, prices them from a yield or a dated zero curve, recovers yield from price, computes interest-rate risk, and estimates descriptive demand elasticity from supplied observations. Financial calculations use an isolated 50-significant-digit Decimal context. There are no third-party Python dependencies and no API keys.
 
@@ -128,18 +128,3 @@ The model excludes callable/putable, floating-rate, inflation-linked and default
 
 The receipt-based accrued-interest policy for shifted payments is explicit in `docs/MATHEMATICS.md`; it should be replaced with the target exchange's quotation convention when integrating a venue feed. Market-specific simple-interest final-period rules are not implemented. The report does not claim exact parity with a particular country's bond quoting standard.
 
-## Why this option
-
-Problem 1 offers a self-contained way to demonstrate the assignment's strongest grading areas: numerical correctness and invariants, maintainable implementation, measured performance, and defensible mathematical decisions. Alternatives involving learned valuations, adversarial trading or language-agent policy judgments would need additional datasets, simulators or independently validated labels to make equally strong correctness claims. This is a project-selection judgment, not a claim that the other options are inherently worse.
-
-The brief contains inconsistent examples referring to other problem numbers. This project follows the actual **Problem 1** title on page 1 and the common repository/write-up requirements on pages 2-3. No unofficial evaluator API was supplied, so a documented JSON/CLI contract is provided.
-
-## Before submitting
-
-1. Read and understand the code and the defense guide. Run the demo on the machine you will use.
-2. Review your completed candidate details in `SUBMISSION.md`: Suryansh Kumar, VIT Bhopal University, registration number 23BCE11409.
-3. Create `suryansh4053/yubi-challenge-bond-pricing` on GitHub using `docs/GITHUB.md`, then remove the publication-pending note from the write-up after confirming the repository is accessible. The project has not been uploaded or submitted on your behalf.
-4. Commit the completed source before the coordinator's deadline. Record the exact SHA from `git rev-parse HEAD` in the submission message. A commit cannot contain its own final hash; use the documented freeze-reference workflow in `docs/DEFENSE.md` if a literal hash is required inside the write-up.
-5. Confirm the intended calendar date with the coordinator: the supplied brief states **Sunday, 5:00 PM IST** without giving a calendar date. Freeze the submitted branch as instructed.
-
-AI assistance and actual bugs found during construction are disclosed in `SUBMISSION.md` and `docs/AI-AUDIT.md`.
