@@ -1,0 +1,4 @@
+{
+  "description": "Synthetic price / quantity observations for a descriptive log-log fit; not causal market data.",
+  "observations": [["90", "1234"], ["94", "1133"], ["98", "1040"], ["100", "1002"], ["102", "960"], ["106", "890"], ["110", "828"]]
+}

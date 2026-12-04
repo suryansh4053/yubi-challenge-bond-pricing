@@ -1,0 +1,14 @@
+[project]
+name = "precisionbond"
+version = "1.0.0"
+description = "Deterministic high-precision bond pricing engine for Yubi Challenge Problem 1"
+requires-python = "==3.12.16"
+dependencies = []
+
+[tool.precisionbond]
+runtime = "CPython 3.12.16"
+decimal-precision = 50
+decimal-rounding = "ROUND_HALF_EVEN"
+execution = "python run.py"
+test = "python run.py test"
+third-party-dependencies = "none"

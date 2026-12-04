@@ -1,0 +1,13 @@
+.git
+.venv
+.pytest_cache
+.test-*
+**/__pycache__
+**/*.py[cod]
+artifacts
+evidence
+docs
+*.zip
+*.sha256
+.env
+.env.*

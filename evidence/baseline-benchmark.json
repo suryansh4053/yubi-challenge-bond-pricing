@@ -1,0 +1,65 @@
+{
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+  "logical_cpus": 24,
+  "decimal_precision": 50,
+  "seed": 731,
+  "bond_count": 40,
+  "iterations_per_workload": 1000,
+  "settlement": "2026-04-15",
+  "workloads": {
+    "cold_dynamic_full": {
+      "operations": 1000,
+      "throughput_per_second": 51.7545091724232,
+      "p50_us": 6765.8,
+      "p95_us": 96623.9,
+      "p99_us": 129088.3,
+      "mean_us": 19321.9879,
+      "approx_mean_95pct_ci_us": [
+        17529.41684525478,
+        21114.55895474522
+      ]
+    },
+    "warm_repeated_full": {
+      "operations": 1000,
+      "throughput_per_second": 19823.727415818543,
+      "p50_us": 47.1,
+      "p95_us": 66.3,
+      "p99_us": 139.4,
+      "mean_us": 50.4446,
+      "approx_mean_95pct_ci_us": [
+        49.37114361442736,
+        51.518056385572635
+      ]
+    },
+    "warm_dynamic_full": {
+      "operations": 1000,
+      "throughput_per_second": 113.78894297138274,
+      "p50_us": 4657.9,
+      "p95_us": 33538.8,
+      "p99_us": 46264.2,
+      "mean_us": 8788.2001,
+      "approx_mean_95pct_ci_us": [
+        8145.4355370893345,
+        9430.964662910665
+      ]
+    },
+    "warm_dynamic_price_only": {
+      "operations": 1000,
+      "throughput_per_second": 126.03058517802936,
+      "p50_us": 4305.9,
+      "p95_us": 29888.5,
+      "p99_us": 40382.3,
+      "mean_us": 7934.5819,
+      "approx_mean_95pct_ci_us": [
+        7356.466518039515,
+        8512.697281960485
+      ]
+    }
+  },
+  "checksum_sha256": "0f341a88b0aae93e75e7aa1af8efcea44b98a315f636e221d62a3c35b1f661fa",
+  "methodology": "Single process; perf_counter_ns per operation; deterministic synthetic inputs; 1-12 coupons/year; 2-25 year remaining maturities; negative/positive yields. Cold resets excluded; warm dynamic prewarms first 40 cases. Full includes risk and cash-flow detail; price_only excludes those. No disk IO in timed interval. CI is a normal approximation over dependent observations, not a capacity guarantee."
+}

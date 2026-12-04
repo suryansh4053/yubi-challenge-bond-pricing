@@ -1,0 +1,18 @@
+{
+  "verified_at_utc": "2026-12-04T17:10:56.232907+00:00",
+  "tests_passed": 82,
+  "submission_word_count": 742,
+  "sample_instruments": 6,
+  "source_syntax": "all Python files parsed",
+  "html_check": "balanced structure, 6 disclosure panels, valid fragment links, no JavaScript",
+  "visual_browser_check": "not completed; localhost preview timed out and file URLs were blocked by browser policy",
+  "submission_status": "Name, university, registration number and intended repository URL filled in; repository publication and target SHA remain pending",
+  "runtime": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "docker": {
+    "configuration": "Dockerfile, compose.yaml and .dockerignore included",
+    "base_image": "python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+    "digest_verification": "Retrieved from official Docker Hub tag metadata on 2026-12-04",
+    "execution": "not run: Docker/podman are not installed on the authoring machine",
+    "native_entrypoint_check": "verify --out artifacts --iterations 100 passed all 82 tests"
+  }
+}

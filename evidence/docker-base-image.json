@@ -1,0 +1,9 @@
+{
+  "image": "python:3.12.16-slim-bookworm",
+  "manifest_digest": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+  "linux_amd64_digest": "sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d",
+  "source": "https://hub.docker.com/v2/repositories/library/python/tags/3.12.16-slim-bookworm",
+  "retrieved_date_ist": "2026-12-04",
+  "build_and_run_status": "Not executed: no Docker or podman installation available on the authoring computer.",
+  "native_entrypoint_result": "82 tests passed and sample demo completed using verify --out artifacts --iterations 100."
+}

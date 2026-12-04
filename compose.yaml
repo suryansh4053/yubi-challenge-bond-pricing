@@ -1,0 +1,8 @@
+services:
+  precisionbond:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: precisionbond:local
+    network_mode: none
+    restart: "no"

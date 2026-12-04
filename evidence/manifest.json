@@ -1,0 +1,22 @@
+{
+  "engine": "1.0.0",
+  "python": "3.12.16",
+  "reference_python": "3.12.16",
+  "inputs_sha256": {
+    "curve-market.json": "22d7ebe1129b0fb7f4ede912251b7bcc98b8db180af2a9e03d94737e758c2056",
+    "demand.json": "206b512726cfeec4761ec5685cfdfb2d0307783002487dfc00dc523aebcbfffe",
+    "market.json": "b95bd97d4e5aa4bfb34e3e9d707bb053cc2ec7cd0e367da4c89d26c8d633c94b"
+  },
+  "scope": "Synthetic samples; no live market data",
+  "outputs": [
+    "benchmark.json",
+    "curve-valuations.json",
+    "demand-fit.json",
+    "manifest.json",
+    "report.html",
+    "scenarios.json",
+    "valuations.csv",
+    "valuations.json",
+    "yield-roundtrips.json"
+  ]
+}
